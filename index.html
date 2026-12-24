@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyWings Airline Management System — Project Showcase</title>
+  <meta name="description" content="Built by Zahraa Meselmani: SkyWings, a JavaFX + MySQL desktop application for airline operations — bookings, fleet, flights, AI passport extraction, PDF e-tickets and reporting.">
+  <meta name="theme-color" content="#070d1c">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d1c'/%3E%3Cpath d='M5 21 L16 6 L27 21 L16 17Z' fill='%23d9b45b'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============================================================
+     SVG ICON SPRITE  (used via <svg class="i"><use href="#i-name"/></svg>)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="9" rx="1.8"/><rect x="13" y="3.5" width="7.5" height="5" rx="1.8"/><rect x="13" y="11" width="7.5" height="9.5" rx="1.8"/><rect x="3.5" y="15" width="7.5" height="5.5" rx="1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5v-1.8l-7.7-4.7V4.6a1.3 1.3 0 0 0-2.6 0V9L3 13.7v1.8l7.7-2.2V18l-2 1.5V21l3.3-.9 3.3.9v-1.5l-2-1.5v-4.7z"/></symbol>
+    <symbol id="i-booking" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
+    <symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 3.5h6a2 2 0 0 1 2 2V13H7z"/><path d="M5 13h12.5a1.5 1.5 0 0 1 1.5 1.5V17H5z"/><path d="M7 17v3.5M17 17v3.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M4 13h16"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5h16"/><rect x="5.5" y="11" width="3" height="7.5" rx=".8"/><rect x="10.5" y="6" width="3" height="12.5" rx=".8"/><rect x="15.5" y="9" width="3" height="9.5" rx=".8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.5h7M8.5 11.5h4"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4V17.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V16a2 2 0 0 1 0-4v0a2 2 0 0 1 0-4V6.5A1.5 1.5 0 0 0 19 5H5a1.5 1.5 0 0 0-1.5 1.5z"/><path d="M14.5 6v12" stroke-dasharray="1.6 2.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.9.9 0 0 0 1.4.8l10.4-6.8a.9.9 0 0 0 0-1.5L9.4 4.4A.9.9 0 0 0 8 5.2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+    <!-- technology glyphs -->
+    <symbol id="t-java" viewBox="0 0 24 24"><path d="M5 11h11v4.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 12h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5c-1 1.2 1 2 0 3.5M13 3.5c-1 1.2 1 2 0 3.5"/></symbol>
+    <symbol id="t-window" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/></symbol>
+    <symbol id="t-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
+    <symbol id="t-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="t-layout" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M10 9.5v11"/></symbol>
+    <symbol id="t-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+    <symbol id="t-spark" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7z"/><path d="M19 3.5v3M17.5 5h3"/></symbol>
+    <symbol id="t-pdf" viewBox="0 0 24 24"><path d="M6.5 3h7l4.5 4.5V19a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M13.5 3v4.5H18M8 13h8M8 16.5h5"/></symbol>
+    <symbol id="t-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-2.8 17.1c.45.08.6-.2.6-.43v-1.5c-2.45.53-2.97-1.18-2.97-1.18-.4-1-.98-1.28-.98-1.28-.8-.55.06-.54.06-.54.88.06 1.35.9 1.35.9.79 1.35 2.07.96 2.57.73.08-.57.31-.96.56-1.18-1.96-.22-4.02-.98-4.02-4.36 0-.97.34-1.76.9-2.38-.09-.22-.39-1.13.09-2.35 0 0 .74-.24 2.43.9a8.4 8.4 0 0 1 4.42 0c1.69-1.14 2.43-.9 2.43-.9.48 1.22.18 2.13.09 2.35.56.62.9 1.41.9 2.38 0 3.39-2.07 4.13-4.04 4.35.32.28.6.82.6 1.65v2.45c0 .24.16.52.6.43A8.8 8.8 0 0 0 12 3.2z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5.2 9.2h3.1V19H5.2zM6.75 4.6a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.2 9.2h3v1.3c.45-.8 1.5-1.6 3.1-1.6 3.1 0 3.7 2 3.7 4.7V19h-3.1v-4.8c0-1.2 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3.1z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#home" aria-label="SkyWings — back to top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#0d1a35"/>
+        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.25" fill="none" stroke="#d9b45b" stroke-opacity=".45" stroke-width="1.5"/>
+        <path d="M7 24 L20 9 L33 24 L20 19.5Z" fill="#d9b45b"/>
+        <path d="M13 28 L20 21.5 L27 28 L20 26Z" fill="#f4e3b0" fill-opacity=".85"/>
+      </svg>
+      <span class="brand__text"><strong>SkyWings</strong><em>Airline Management System</em></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#home" data-nav>Home</a>
+      <a href="#overview" data-nav>Overview</a>
+      <a href="#features" data-nav>Features</a>
+      <a href="#demo" data-nav>Demo</a>
+      <a href="#technologies" data-nav>Technologies</a>
+      <a href="#gallery" data-nav>Gallery</a>
+      <a class="btn btn--gold btn--sm nav__cta" href="#demo"><svg class="i"><use href="#i-play"/></svg>Watch Demo</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="i i--open"><use href="#i-menu"/></svg>
+      <svg class="i i--close"><use href="#i-close"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <!-- Background image: replace assets/hero-aircraft.jpg with any aviation photo (landscape, ≥ 2000px wide). -->
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <!-- Airliner silhouette drifting across the sky (pure SVG, no image needed) -->
+  <svg class="hero__plane" viewBox="0 0 640 170" aria-hidden="true">
+    <defs>
+      <linearGradient id="trail" x1="0" x2="1">
+        <stop offset="0" stop-color="#f4e3b0" stop-opacity="0"/>
+        <stop offset="1" stop-color="#f4e3b0" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#b9c6de"/>
+      </linearGradient>
+    </defs>
+    <rect x="-400" y="90" width="430" height="2.2" fill="url(#trail)"/>
+    <!-- tail fin + stabiliser -->
+    <path d="M44 70 L26 16 L66 16 L124 66Z" fill="#d9b45b"/>
+    <path d="M70 86 L26 74 L44 72 L110 84Z" fill="#aab8d3"/>
+    <!-- far wing -->
+    <path d="M290 78 L372 64 L402 70 L330 90Z" fill="#8d9cba"/>
+    <!-- fuselage -->
+    <path d="M22 93 C44 70 120 63 300 63 L478 63 C546 63 590 80 600 93 C590 106 546 116 478 116 L120 116 C62 116 34 108 22 93Z" fill="url(#hull)"/>
+    <path d="M30 100 C70 108 130 109 200 109 L520 109 C560 109 590 103 598 96 C586 104 546 110 478 110 L120 110 C70 110 44 106 30 100Z" fill="#d9b45b" fill-opacity=".9"/>
+    <path d="M540 76 C556 76 574 82 584 90 L548 90Z" fill="#12213f"/>
+    <!-- windows -->
+    <path d="M150 83 H520" stroke="#12213f" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+    <!-- near wing + engine -->
+    <path d="M246 98 L372 100 L298 150 L262 150Z" fill="#cdd7ea"/>
+    <path d="M246 98 L372 100 L366 106 L250 104Z" fill="#fff" fill-opacity=".6"/>
+    <rect x="296" y="112" width="58" height="19" rx="9.5" fill="#8a99b8"/>
+    <rect x="296" y="112" width="12" height="19" rx="6" fill="#12213f" fill-opacity=".6"/>
+  </svg>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__dot"></span>Built by Zahraa Meselmani</p>
+      <h1 class="reveal" style="--d:.06s">SkyWings <span>Airline Management System</span></h1>
+      <p class="hero__lead reveal" style="--d:.12s">A smart desktop solution for modern airline operations.</p>
+      <p class="hero__text reveal" style="--d:.18s">
+        One JavaFX application that centralizes flight scheduling, fleet and booking management,
+        AI-assisted passport data extraction, and revenue reporting — backed by a MySQL database
+        and role-based access for administrators and employees.
+      </p>
+      <div class="hero__cta reveal" style="--d:.24s">
+        <a class="btn btn--gold" href="#demo"><svg class="i"><use href="#i-play"/></svg>Watch Project Demo</a>
+        <a class="btn btn--ghost" href="#features">Explore the System<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Laptop mockup shows a REAL screenshot of the app: assets/admin-dashboard.png -->
+    <div class="hero__device reveal" style="--d:.15s">
+      <div class="laptop">
+        <div class="laptop__lid">
+          <span class="laptop__cam"></span>
+          <img src="assets/admin-dashboard.png" alt="SkyWings Administrator Dashboard showing the live table of active flight bookings" width="1600" height="820">
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+      <figure class="hero__chip hero__chip--a">
+        <img src="assets/seat-selection.png" alt="Seat selection screen with a colour-coded seat map" width="1600" height="852">
+        <figcaption>Seat selection</figcaption>
+      </figure>
+      <figure class="hero__chip hero__chip--b">
+        <img src="assets/revenue-reports.png" alt="Fleet and revenue report with charts" width="962" height="479">
+        <figcaption>Revenue report</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats reveal">
+      <div><dt data-count="13">13</dt><dd>core features</dd></div>
+      <div><dt data-count="2">2</dt><dd>user roles</dd></div>
+      <div><dt data-count="3">3</dt><dd>cabin classes</dd></div>
+      <div><dt data-count="5">5</dt><dd>flight statuses</dd></div>
+    </dl>
+  </div>
+
+  <a class="scrollcue" href="#overview" aria-label="Scroll to overview"><span></span></a>
+</section>
+
+<!-- ============================================================
+     OVERVIEW
+     ============================================================ -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Overview</p>
+      <h2>An airline back office, built as one desktop application.</h2>
+      <p>
+        Airlines handle flights, aircraft, passengers, seats and staff all day long. Doing that by hand is slow
+        and error-prone. SkyWings brings those tasks into a single JavaFX program with a shared MySQL database.
+      </p>
+    </header>
+
+    <div class="problem">
+      <div class="problem__col reveal">
+        <h3>The problem</h3>
+        <ul class="ticks ticks--muted">
+          <li><b>Manual data handling</b> leads to duplicated records and data-entry mistakes.</li>
+          <li><b>Booking conflicts</b> — a passenger booked twice on one flight, or on flights that overlap in time.</li>
+          <li><b>Inefficient flight management</b> — schedules, statuses and aircraft are hard to keep consistent.</li>
+          <li><b>Slow follow-up</b> — seats, extras, tickets and confirmations done by hand.</li>
+        </ul>
+      </div>
+      <div class="problem__arrow" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></div>
+      <div class="problem__col problem__col--gold reveal" style="--d:.1s">
+        <h3>The SkyWings answer</h3>
+        <ul class="ticks">
+          <li>One <b>centralized</b> application and database for the whole airline workflow.</li>
+          <li><b>Automatic conflict checks</b> before a seat can be confirmed.</li>
+          <li><b>Validated flight scheduling</b> with an automatic status lifecycle.</li>
+          <li><b>Guided booking</b> from passenger details to a PDF e-ticket sent by email.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Role-based access -->
+    <div class="roles">
+      <article class="role reveal">
+        <div class="role__top"><svg class="i"><use href="#i-shield"/></svg><h3>Administrator</h3></div>
+        <p>Controls the core resources of the airline and reviews how it is performing.</p>
+        <ul class="chips">
+          <li>Manage Employees</li><li>Manage Flights</li><li>Manage Fleet</li><li>Fleet &amp; Revenue Report</li><li>All bookings, with filters</li><li>Team Chat</li>
+        </ul>
+      </article>
+      <article class="role reveal" style="--d:.1s">
+        <div class="role__top"><svg class="i"><use href="#i-user"/></svg><h3>Employee</h3></div>
+        <p>Runs the day-to-day booking work for passengers.</p>
+        <ul class="chips">
+          <li>New Booking</li><li>Seat selection</li><li>Additional services</li><li>My Bookings</li><li>Team Chat</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Booking workflow storytelling -->
+    <div class="flow reveal">
+      <h3 class="flow__title">One booking, start to finish</h3>
+      <ol class="flow__steps">
+        <li><span>1</span><b>Passenger details</b><small>Typed by hand or extracted from a passport photo with Gemini AI.</small></li>
+        <li><span>2</span><b>Find a flight</b><small>Departed and completed flights are shown but cannot be selected.</small></li>
+        <li><span>3</span><b>Choose a seat</b><small>Seat map follows aircraft capacity; conflicts are checked.</small></li>
+        <li><span>4</span><b>Confirm &amp; extras</b><small>Optional services are added and the total is calculated.</small></li>
+        <li><span>5</span><b>E-ticket</b><small>A PDF ticket is generated and emailed to the passenger.</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES  (interactive explorer)
+     To change a feature, edit its <button> below: data-img = screenshot name(s)
+     in assets/ (without .png), comma separated for several images.
+     ============================================================ -->
+<section class="section section--alt" id="features">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Core features</p>
+      <h2>Thirteen working modules, one consistent interface.</h2>
+      <p>Select a feature to see the real screen from the application and how it behaves.</p>
+    </header>
+
+    <div class="explorer reveal">
+      <div class="explorer__list" role="tablist" aria-label="Features" id="featList">
+
+        <button class="feat is-active" role="tab" aria-selected="true" data-img="login-screen"
+          data-alt="Login screen with username and password fields"
+          data-title="Login &amp; Role-Based Authentication"
+          data-text="Users sign in with a username and password that are checked against the User table. Based on the account’s role, the system opens either the Administrator Dashboard or the Employee Dashboard.">
+          <svg class="i"><use href="#i-lock"/></svg><span>Login &amp; Role-Based Authentication</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="admin-dashboard"
+          data-alt="Administrator dashboard with navigation buttons and a table of active bookings"
+          data-title="Administrator Dashboard"
+          data-text="The control centre for the airline: jump to Manage Employees, Manage Flights, Manage Fleet and the Fleet &amp; Revenue Report, and review a live table of every booking — passenger, employee, route, seat, class, status, price paid and flight times — with filtering by passenger name and status.">
+          <svg class="i"><use href="#i-dash"/></svg><span>Administrator Dashboard</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="employee-dashboard"
+          data-alt="Employee dashboard with New Booking, My Bookings and Team Chat"
+          data-title="Employee Dashboard"
+          data-text="Where daily booking work happens. Employees start a New Booking, review My Bookings (the bookings they created) and open Team Chat — nothing more, so the screen stays simple.">
+          <svg class="i"><use href="#i-user"/></svg><span>Employee Dashboard</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="flight-management"
+          data-alt="Flight Operations Management screen with a form and a table of flights"
+          data-title="Flight Scheduling &amp; Management"
+          data-text="Administrators create and edit flights: aircraft, route, date and time, duration and three separate fares (Economy, Business, First). Past dates are blocked in the date picker and rejected on submit. Flights move through Scheduled, Delayed, Departed, Completed and Cancelled; the system advances Scheduled → Departed → Completed automatically, while Delayed and Cancelled are set manually.">
+          <svg class="i"><use href="#i-calendar"/></svg><span>Flight Scheduling &amp; Management</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="fleet-management"
+          data-alt="Fleet Management screen listing aircraft models and capacities"
+          data-title="Aircraft Fleet Management"
+          data-text="Stores each aircraft’s type/model and total capacity. That capacity is not just a number — it decides how many rows the seat map has when a seat is chosen for a flight.">
+          <svg class="i"><use href="#i-plane"/></svg><span>Aircraft Fleet Management</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="passport-extraction"
+          data-alt="New Booking form with passenger fields"
+          data-title="Passenger Booking Management"
+          data-text="Employees enter passenger details to start a reservation. If the passport number already exists in the database, the passenger’s record is reused instead of creating a duplicate. Email and phone are always typed by hand.">
+          <svg class="i"><use href="#i-booking"/></svg><span>Passenger Booking Management</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="passport-extraction"
+          data-alt="New Booking form with the Extract from Passport Photo button"
+          data-title="AI-Powered Passport Extraction"
+          data-text="The “Extract from Passport Photo” button sends a passport image to Google Gemini AI and fills in the passenger form automatically. It is optional — the fields can always be completed manually — and email and phone are never read from the photo.">
+          <svg class="i"><use href="#i-passport"/></svg><span>AI Passport Information Extraction</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="flight-search,seat-selection"
+          data-alt="Find a Flight screen with search filters and results"
+          data-title="Flight Search &amp; Seat Selection"
+          data-text="Find a Flight lists every flight; departed or completed ones are greyed out and cannot be chosen. After picking a flight, the seat map is generated from the aircraft’s capacity: rows 1–3 First Class, rows 4–6 Business, the rest Economy — each class colour-coded, already-booked seats shown as unavailable.">
+          <svg class="i"><use href="#i-search"/></svg><span>Flight Search &amp; Seat Selection</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="seat-selection"
+          data-alt="Seat map with First, Business and Economy seats"
+          data-title="Booking Conflict Detection"
+          data-text="Before a seat is confirmed the system checks the passenger for conflicts: another active booking on the same flight, or another active booking whose time window (departure to estimated arrival) overlaps this flight.">
+          <svg class="i"><use href="#i-shield"/></svg><span>Booking Conflict Detection</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="booking-confirmation"
+          data-alt="Confirm Booking screen with optional extras and total price"
+          data-title="Additional Travel Services"
+          data-text="At confirmation, employees can add optional extras — extra baggage, extra legroom seat, in-flight meal, priority boarding and travel insurance — and the total updates with the chosen fare and services.">
+          <svg class="i"><use href="#i-bag"/></svg><span>Additional Travel Services</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="revenue-reports"
+          data-alt="Fleet and Revenue Report with a seat availability bar chart and revenue share chart"
+          data-title="Fleet &amp; Revenue Analytics"
+          data-text="A summary for administrators: total revenue collected, seats sold versus seats available, seat availability per aircraft and each aircraft’s share of revenue — a quick view of which planes perform best.">
+          <svg class="i"><use href="#i-chart"/></svg><span>Fleet &amp; Revenue Analytics</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="team-chat"
+          data-alt="Team Chat with messages between an employee and an administrator"
+          data-title="Internal Team Chat"
+          data-text="A shared messaging screen where employees and administrators discuss reservations, work schedules and general operational questions without leaving the application.">
+          <svg class="i"><use href="#i-chat"/></svg><span>Internal Team Chat</span>
+        </button>
+
+        <button class="feat" role="tab" aria-selected="false" data-img="e-ticket-pdf,email-confirmation"
+          data-alt="Generated PDF E-Ticket and Boarding Confirmation"
+          data-title="PDF E-Ticket &amp; Email Confirmation"
+          data-text="Confirming a booking generates a PDF e-ticket (iText) with passenger, flight, class, extras and price details, then emails it to the passenger as an attachment (JavaMail).">
+          <svg class="i"><use href="#i-ticket"/></svg><span>PDF E-Ticket &amp; Email Confirmation</span>
+        </button>
+      </div>
+
+      <div class="explorer__panel" aria-live="polite">
+        <div class="window">
+          <div class="window__bar"><i></i><i></i><i></i><span id="featFile">login-screen.png</span></div>
+          <div class="window__body">
+            <img id="featImg" src="assets/login-screen.png" alt="Login screen with username and password fields" width="1561" height="847">
+          </div>
+        </div>
+        <div class="explorer__thumbs" id="featThumbs" hidden></div>
+        <h3 id="featTitle">Login &amp; Role-Based Authentication</h3>
+        <p id="featText">Users sign in with a username and password that are checked against the User table. Based on the account’s role, the system opens either the Administrator Dashboard or the Employee Dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEMO VIDEO
+     Replace assets/skywings-demo.mp4 with your own screen recording
+     (keep the same file name) and optionally assets/demo-poster.jpg.
+     The file currently in assets/ is a labelled placeholder.
+     ============================================================ -->
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <header class="section__head section__head--center reveal">
+      <p class="kicker">Demo</p>
+      <h2>See SkyWings in Action</h2>
+      <p>A walkthrough made from real screenshots of the JavaFX desktop application.</p>
+    </header>
+
+    <div class="demo__grid">
+      <div class="player reveal" id="player">
+        <video id="demoVideo" controls preload="metadata" playsinline poster="assets/demo-poster.jpg">
+          <source src="assets/skywings-demo.mp4" type="video/mp4">
+          Your browser does not support the video tag. <a href="assets/skywings-demo.mp4">Download the demo video</a>.
+        </video>
+        <button class="player__play" id="playBtn" aria-label="Play demo video"><svg class="i"><use href="#i-play"/></svg></button>
+        <span class="player__tag">Placeholder video — replace <code>assets/skywings-demo.mp4</code></span>
+      </div>
+
+      <aside class="demo__side reveal" style="--d:.1s">
+        <h3>What the demo covers</h3>
+        <ol class="covers"><li>Secure login</li><li>Admin: bookings, flights, fleet and revenue</li><li>Employee: new booking, flight and seat</li></ol>
+        <p class="demo__hint">Use the player controls to play, pause, scrub, change volume or go full screen.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TECHNOLOGIES + ARCHITECTURE + DATABASE
+     ============================================================ -->
+<section class="section section--alt" id="technologies">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Technologies</p>
+      <h2>Built with the Java desktop stack.</h2>
+      <p>Java and JavaFX for the application, MySQL for the data, and a few focused libraries for AI, PDFs and email.</p>
+    </header>
+
+    <ul class="stack">
+      <li class="reveal"><svg class="i"><use href="#t-java"/></svg><div><b>Java</b><span>Main programming language</span></div></li>
+      <li class="reveal" style="--d:.04s"><svg class="i"><use href="#t-window"/></svg><div><b>JavaFX</b><span>Desktop user interface</span></div></li>
+      <li class="reveal" style="--d:.08s"><svg class="i"><use href="#t-db"/></svg><div><b>MySQL</b><span>Database management</span></div></li>
+      <li class="reveal" style="--d:.12s"><svg class="i"><use href="#t-link"/></svg><div><b>JDBC</b><span>Database connectivity</span></div></li>
+      <li class="reveal" style="--d:.16s"><svg class="i"><use href="#t-layout"/></svg><div><b>FXML &amp; Scene Builder</b><span>Interface design</span></div></li>
+      <li class="reveal" style="--d:.2s"><svg class="i"><use href="#t-code"/></svg><div><b>NetBeans IDE</b><span>Development environment</span></div></li>
+      <li class="reveal" style="--d:.24s"><svg class="i"><use href="#t-spark"/></svg><div><b>Google Gemini AI</b><span>Passport information extraction</span></div></li>
+      <li class="reveal" style="--d:.28s"><svg class="i"><use href="#t-pdf"/></svg><div><b>iText</b><span>PDF ticket generation</span></div></li>
+      <li class="reveal" style="--d:.32s"><svg class="i"><use href="#t-mail"/></svg><div><b>JavaMail</b><span>Email confirmation</span></div></li>
+    </ul>
+
+    <!-- Architecture -->
+    <div class="arch reveal">
+      <h3>System architecture</h3>
+      <p class="arch__lead">The JavaFX application talks to MySQL through JDBC. Screens, data access and helper services are kept in separate packages.</p>
+
+      <div class="arch__diagram" role="img" aria-label="Diagram: JavaFX views and controllers call DAO classes, which use JDBC to read and write the MySQL database; helper services call Gemini AI, iText and JavaMail.">
+        <div class="arch__node">
+          <small>Presentation</small>
+          <b>JavaFX views</b>
+          <span>FXML screens + controllers<br><code>airlinesystem.View</code></span>
+        </div>
+        <div class="arch__link" aria-hidden="true"></div>
+        <div class="arch__node">
+          <small>Data access</small>
+          <b>DAO classes</b>
+          <span>Booking, Flight, Plane, Employee, Passenger, Service, User, InternalMessage<br><code>airlinesystem.dao</code></span>
+        </div>
+        <div class="arch__link" aria-hidden="true"></div>
+        <div class="arch__node arch__node--gold">
+          <small>Connectivity</small>
+          <b>JDBC</b>
+          <span><code>DatabaseConnection</code></span>
+        </div>
+        <div class="arch__link" aria-hidden="true"></div>
+        <div class="arch__node arch__node--db">
+          <small>Storage</small>
+          <b>MySQL</b>
+          <span>airline_system database</span>
+        </div>
+
+        <div class="arch__services">
+          <small>Helper services · <code>airlinesystem.utils</code></small>
+          <ul>
+            <li><svg class="i"><use href="#t-spark"/></svg>Passport OCR — Google Gemini AI</li>
+            <li><svg class="i"><use href="#t-pdf"/></svg>PDF tickets — iText</li>
+            <li><svg class="i"><use href="#t-mail"/></svg>Email — JavaMail</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Database / ER diagram -->
+    <div class="db reveal">
+      <div class="db__text">
+        <h3>Database design</h3>
+        <p>The ER diagram (Chen notation, drawn in draw.io) was turned into a relational schema, then verified against the live database with MySQL Workbench’s EER model.</p>
+        <ul class="ticks">
+          <li><b>Passenger — Booking</b> (1:M)</li>
+          <li><b>Employee — Booking</b> (1:M)</li>
+          <li><b>Flight — Booking</b> (1:M)</li>
+          <li><b>Plane — Flight</b> (1:M)</li>
+          <li><b>Booking — Service</b> (M:N): baggage, meals and other extras</li>
+        </ul>
+        <div class="seg" role="tablist" aria-label="Diagram type">
+          <button class="is-active" role="tab" aria-selected="true" data-db="database-er-diagram">ER diagram</button>
+          <button role="tab" aria-selected="false" data-db="database-eer-schema">Relational schema</button>
+        </div>
+      </div>
+      <!-- Replaceable: assets/database-er-diagram.png and assets/database-eer-schema.png -->
+      <button class="db__img lightbox-trigger" id="dbFigure" data-src="assets/database-er-diagram.png" data-cap="ER diagram — Chen notation (draw.io)">
+        <img id="dbImg" src="assets/database-er-diagram.png" alt="Entity-relationship diagram of the SkyWings database" width="1047" height="658">
+        <span class="db__zoom">Click to enlarge</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CHALLENGES & SOLUTIONS
+     ============================================================ -->
+<section class="section" id="challenges">
+  <div class="wrap challenges">
+    <header class="section__head reveal">
+      <p class="kicker">Engineering</p>
+      <h2>Problems the project had to solve.</h2>
+      <p>Five concepts that go beyond simple forms and tables.</p>
+    </header>
+
+    <ol class="cs">
+      <li class="reveal">
+        <span class="cs__n">01</span>
+        <div>
+          <h3>Preventing duplicate and conflicting bookings</h3>
+          <p><b>Solution —</b> before a seat is confirmed, the passenger is checked for another active booking on the same flight and for any active booking whose departure–arrival window overlaps. Existing passports are matched so a passenger is not stored twice.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="cs__n">02</span>
+        <div>
+          <h3>Validating flight dates and statuses</h3>
+          <p><b>Solution —</b> past dates are disabled in the picker and rejected on submit. Statuses follow a lifecycle (Scheduled, Delayed, Departed, Completed, Cancelled); the system moves flights forward when departure and arrival times pass, and leaves Delayed/Cancelled to a person. Departed and completed flights can’t be booked.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="cs__n">03</span>
+        <div>
+          <h3>Managing seats by aircraft capacity and class</h3>
+          <p><b>Solution —</b> the seat map is generated from each aircraft’s capacity. Rows 1–3 are First, 4–6 Business, the rest Economy, each with its own fare and colour; taken seats are marked unavailable.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="cs__n">04</span>
+        <div>
+          <h3>Extracting passenger information with AI</h3>
+          <p><b>Solution —</b> a passport photo is sent to Google Gemini AI and the returned details pre-fill the form. The employee can review and correct every field, and contact details are always entered manually.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="cs__n">05</span>
+        <div>
+          <h3>Generating digital tickets and confirmations</h3>
+          <p><b>Solution —</b> confirming a booking produces a PDF e-ticket with iText and emails it to the passenger as an attachment using JavaMail.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     To add a screenshot: copy one <button class="shot"> block, change data-src / data-cap.
+     A missing file automatically shows a labelled placeholder instead of a broken image.
+     ============================================================ -->
+<section class="section section--alt" id="gallery">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">Gallery</p>
+      <h2>Screens from the real application.</h2>
+      <p>Click any screenshot to open it full size. Use the arrow keys to move between images.</p>
+    </header>
+
+    <div class="filters reveal" role="group" aria-label="Filter screenshots">
+      <button class="is-active" data-filter="all">All</button>
+      <button data-filter="ui">Interface</button>
+      <button data-filter="flow">Booking flow</button>
+      <button data-filter="out">Output</button>
+      <button data-filter="db">Database</button>
+    </div>
+
+    <div class="gallery" id="gallery-grid">
+      <button class="shot shot--wide lightbox-trigger" data-cat="ui"   data-src="assets/login-screen.png"          data-cap="Login Screen"><img src="assets/login-screen.png" alt="Login screen" loading="lazy" width="1561" height="847"><span>Login Screen</span></button>
+      <button class="shot shot--wide lightbox-trigger" data-cat="ui"   data-src="assets/admin-dashboard.png"       data-cap="Administrator Dashboard"><img src="assets/admin-dashboard.png" alt="Administrator dashboard" loading="lazy" width="1600" height="820"><span>Administrator Dashboard</span></button>
+      <button class="shot lightbox-trigger"            data-cat="ui"   data-src="assets/employee-dashboard.png"    data-cap="Employee Dashboard"><img src="assets/employee-dashboard.png" alt="Employee dashboard" loading="lazy" width="1573" height="709"><span>Employee Dashboard</span></button>
+      <button class="shot lightbox-trigger"            data-cat="ui"   data-src="assets/flight-management.png"     data-cap="Flight Management"><img src="assets/flight-management.png" alt="Flight management" loading="lazy" width="1600" height="806"><span>Flight Management</span></button>
+      <button class="shot lightbox-trigger"            data-cat="ui"   data-src="assets/fleet-management.png"      data-cap="Fleet Management"><img src="assets/fleet-management.png" alt="Fleet management" loading="lazy" width="1600" height="771"><span>Fleet Management</span></button>
+      <button class="shot lightbox-trigger"            data-cat="flow" data-src="assets/passport-extraction.png"   data-cap="Passport Information Extraction"><img src="assets/passport-extraction.png" alt="New booking with passport extraction" loading="lazy" width="1183" height="557"><span>Passport Information Extraction</span></button>
+      <button class="shot lightbox-trigger"            data-cat="flow" data-src="assets/flight-search.png"         data-cap="Flight Search"><img src="assets/flight-search.png" alt="Flight search" loading="lazy" width="1600" height="734"><span>Flight Search</span></button>
+      <button class="shot lightbox-trigger"            data-cat="flow" data-src="assets/seat-selection.png"        data-cap="Seat Selection"><img src="assets/seat-selection.png" alt="Seat selection" loading="lazy" width="1600" height="852"><span>Seat Selection</span></button>
+      <button class="shot lightbox-trigger"            data-cat="flow" data-src="assets/booking-confirmation.png"  data-cap="Booking Confirmation"><img src="assets/booking-confirmation.png" alt="Booking confirmation" loading="lazy" width="1600" height="744"><span>Booking Confirmation</span></button>
+      <button class="shot lightbox-trigger"            data-cat="ui"   data-src="assets/revenue-reports.png"       data-cap="Revenue Reports"><img src="assets/revenue-reports.png" alt="Revenue reports" loading="lazy" width="962" height="479"><span>Revenue Reports</span></button>
+      <button class="shot lightbox-trigger"            data-cat="ui"   data-src="assets/team-chat.png"             data-cap="Team Chat"><img src="assets/team-chat.png" alt="Team chat" loading="lazy" width="819" height="404"><span>Team Chat</span></button>
+      <button class="shot lightbox-trigger"            data-cat="out"  data-src="assets/e-ticket-pdf.png"          data-cap="PDF E-Ticket"><img src="assets/e-ticket-pdf.png" alt="Generated PDF e-ticket" loading="lazy" width="413" height="559"><span>PDF E-Ticket</span></button>
+      <button class="shot lightbox-trigger"            data-cat="out"  data-src="assets/email-confirmation.png"    data-cap="Email Confirmation"><img src="assets/email-confirmation.png" alt="Email confirmation with the ticket attached" loading="lazy" width="443" height="724"><span>Email Confirmation</span></button>
+      <button class="shot lightbox-trigger"            data-cat="db"   data-src="assets/database-er-diagram.png"   data-cap="Database ER Diagram"><img src="assets/database-er-diagram.png" alt="Database ER diagram" loading="lazy" width="1047" height="658"><span>Database ER Diagram</span></button>
+      <button class="shot lightbox-trigger"            data-cat="db"   data-src="assets/database-eer-schema.png"   data-cap="Relational Schema (MySQL Workbench EER)"><img src="assets/database-eer-schema.png" alt="Relational schema generated from MySQL Workbench" loading="lazy" width="939" height="802"><span>Relational Schema</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECT INFO + ABOUT
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__info reveal">
+      <p class="kicker">Project information</p>
+      <h2>About the project</h2>
+      <dl class="facts">
+        <div><dt>Project</dt><dd>SkyWings Airline Management System</dd></div>
+        <div><dt>developed by</dt><dd> Zahraa Meselmani</dd></div>
+        <div><dt>Institution</dt><dd>Islamic University of Lebanon</dd></div>
+        <div><dt>Technologies</dt><dd>Java, JavaFX, MySQL and AI integration</dd></div>
+        <div><dt>Type</dt><dd>Desktop application</dd></div>
+      </dl>
+    </div>
+
+    <div class="about__dev reveal" style="--d:.1s">
+      <h3>The developer</h3>
+      <!-- EDIT: change this short introduction to your own words -->
+      I’m <b>Zahraa Abbas Meselmani</b>, a software developer. I designed 
+      and built SkyWings, a desktop application that brings flight, fleet
+       and booking management into one system, with role-based access, 
+       AI passport reading and e-tickets sent by email.
+      <div class="social">
+        <!-- EDIT: replace the two links below with your own profiles -->
+        <a class="btn btn--ghost btn--sm" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener"><svg class="i i--fill"><use href="#i-github"/></svg>GitHub</a>
+        <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/zahraa-meselmani-279530435/" target="_blank" rel="noopener"><svg class="i i--fill"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="about__next reveal" style="--d:.2s">
+      <h3>Where it could go next</h3>
+      <ul class="ticks">
+        <li>Passenger self-service booking requests with a passport photo, reviewed by an employee</li>
+        <li>Flight tracking for passengers and employees</li>
+        <li>An AI assistant for questions about flights, bookings and airline policies</li>
+        <li>Online payment and multi-language support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="brand brand--sm" href="#home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d1a35"/><path d="M7 24 L20 9 L33 24 L20 19.5Z" fill="#d9b45b"/><path d="M13 28 L20 21.5 L27 28 L20 26Z" fill="#f4e3b0" fill-opacity=".85"/></svg>
+      <span class="brand__text"><strong>SkyWings</strong><em>Airline Management System</em></span>
+    </a>
+    <p>Built by Zahraa Meselmani . Java · JavaFX · MySQL</p>
+    <p class="footer__small">Portfolio showcase page.</p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="totop" id="toTop" aria-label="Back to top"><svg class="i"><use href="#i-up"/></svg></button>
+
+<!-- Lightbox -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <button class="lb__close" id="lbClose" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Previous image"><svg class="i"><use href="#i-left"/></svg></button>
+  <figure class="lb__fig">
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbCap"></span><em id="lbCount"></em></figcaption>
+  </figure>
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Next image"><svg class="i"><use href="#i-right"/></svg></button>
+</div>
+
+<script src="script.js"></script>
+<svg id="cursorPlane" viewBox="-28 -23 54 46" aria-hidden="true"><path d="M24 0 L4 -5 L-6 -22 L-12 -22 L-7 -5 L-18 -4 L-23 -11 L-27 -11 L-24 0 L-27 11 L-23 11 L-18 4 L-7 5 L-12 22 L-6 22 L4 5 Z"/></svg>
+</body>
+</html>
